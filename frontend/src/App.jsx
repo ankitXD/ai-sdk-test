@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 const lightStyles = {
   container: {
@@ -81,11 +81,14 @@ const App = () => {
     setResponse(""); // reset
     setLoading(true);
 
-    const res = await fetch("http://localhost:8000/api/ai/chat/stream", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: input }),
-    });
+    const res = await fetch(
+      "https://ai-sdk-demo.onrender.com/api/ai/chat/stream",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: input }),
+      }
+    );
 
     // ✅ Use ReadableStream to handle chunks
     const reader = res.body.getReader();
@@ -123,6 +126,11 @@ const App = () => {
     >
       <div style={appliedStyles.container}>
         <div>Made using AI SDK (Streaming)</div>
+        <button>
+          <a target="_blank" href="https://ai-sdk-demo.onrender.com/health">
+            Click on this to Activate Render
+          </a>
+        </button>
         <button
           onClick={toggleDarkMode}
           style={{
